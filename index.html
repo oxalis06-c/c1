@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CARA CHEN | Visual Design & UI/UX Portfolio</title>
+    <style>
+        /* Reset & Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, "PingFang TC", "Heiti TC", "Microsoft JhengHei", sans-serif;
+            background-color: #fcfdfc;
+            color: #2c3531;
+            line-height: 1.7;
+        }
+        
+        /* Color Palette Constants */
+        :root {
+            --primary-dark: #2d4a22;
+            --primary: #4f772d;
+            --primary-light: #90a955;
+            --accent: #ecf39e;
+            --bg-dark: #132a13;
+            --bg-light: #f4f7f4;
+            --text-dark: #212529;
+            --text-muted: #6c757d;
+        }
+
+        /* Layout Containers */
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 0;
+        }
+
+        /* Section Global Styles */
+        section {
+            position: relative;
+            background-color: #fcfdfc;
+        }
+        .section-title {
+            font-size: 2.2rem;
+            color: var(--primary-dark);
+            margin-bottom: 40px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 15px;
+        }
+        .section-num {
+            font-family: Georgia, serif;
+            font-size: 1.2rem;
+            color: var(--primary-light);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            padding: 140px 0;
+            text-align: center;
+            position: relative;
+        }
+        .hero-title {
+            font-size: 3.8rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+        .hero-subtitle {
+            font-size: 1.6rem;
+            color: var(--accent);
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+        .hero-tagline {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+            color: #e0e0e0;
+            font-style: italic;
+            border-left: 3px solid var(--primary-light);
+            padding-left: 15px;
+        }
+        .hero-meta {
+            font-size: 0.95rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--primary-light);
+            font-weight: 600;
+        }
+
+        /* Table/Column System using standard block display compatibility */
+        .row {
+            margin-left: -15px;
+            margin-right: -15px;
+        }
+        .row::after {
+            content: "";
+            clear: both;
+            display: table;
+        }
+        .col-6 {
+            float: left;
+            width: 50%;
+            padding: 0 15px;
+        }
+        .col-4 {
+            float: left;
+            width: 33.333%;
+            padding: 0 15px;
+        }
+        .col-12 {
+            width: 100%;
+            padding: 0 15px;
+        }
+
+        /* About Section */
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            text-align: justify;
+        }
+        .about-highlight {
+            background-color: var(--bg-light);
+            padding: 30px;
+            border-radius: 4px;
+            border-left: 5px solid var(--primary);
+        }
+
+        /* Persona Grid */
+        .persona-card {
+            background: #ffffff;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 6px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border-top: 4px solid var(--primary);
+        }
+        .persona-card h4 {
+            color: var(--primary-dark);
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+        .persona-quote {
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        /* Skills Section */
+        .skills-bg {
+            background-color: var(--bg-light);
+        }
+        .skill-item {
+            margin-bottom: 25px;
+        }
+        .skill-name {
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+        .skill-bar-container {
+            background-color: #e9ecef;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .skill-bar {
+            background-color: var(--primary);
+            height: 100%;
+            border-radius: 4px;
+        }
+        .expert-list li {
+            list-style: none;
+            padding: 12px 0;
+            border-bottom: 1px solid #dee2e6;
+            font-size: 1.05rem;
+        }
+        .expert-list li strong {
+            color: var(--primary-dark);
+        }
+
+        /* Timeline / Experience */
+        .timeline-item {
+            position: relative;
+            padding-left: 35px;
+            margin-bottom: 40px;
+            border-left: 2px solid var(--primary-light);
+        }
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -7px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--primary);
+        }
+        .timeline-date {
+            font-family: Georgia, serif;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        .timeline-title {
+            font-size: 1.4rem;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+        .timeline-company {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        .timeline-body li {
+            margin-left: 20px;
+            margin-bottom: 8px;
+            color: #495057;
+        }
+
+        /* Portfolio Section */
+        .portfolio-card {
+            background: #ffffff;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+            margin-bottom: 30px;
+            border: 1px solid #eef2ee;
+        }
+        .portfolio-img-placeholder {
+            background-color: #dee5de;
+            height: 240px;
+            display: table;
+            width: 100%;
+            text-align: center;
+        }
+        .portfolio-img-placeholder span {
+            display: table-cell;
+            vertical-align: middle;
+            color: #7a8a7a;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+        .portfolio-content {
+            padding: 25px;
+        }
+        .portfolio-tag {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+        .portfolio-title {
+            font-size: 1.25rem;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+        .portfolio-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            text-align: center;
+            padding: 100px 0;
+        }
+        .contact-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+        .contact-info {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: var(--accent);
+        }
+        .contact-details {
+            max-width: 450px;
+            margin: 0 auto;
+            text-align: left;
+            background: rgba(255,255,255,0.05);
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .contact-details p {
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+        .contact-details p:last-child {
+            margin-bottom: 0;
+        }
+        .contact-details strong {
+            color: var(--primary-light);
+            display: inline-block;
+            width: 90px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0d1f0d;
+            color: #6c7a6c;
+            text-align: center;
+            padding: 30px 0;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        /* Responsive Fixes */
+        @media (max-width: 768px) {
+            .col-6, .col-4 {
+                width: 100%;
+                float: none;
+                margin-bottom: 30px;
+            }
+            .hero-title { font-size: 2.5rem; }
+            .hero-subtitle { font-size: 1.3rem; }
+            .container { padding: 50px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 00 / HERO SECTION -->
+    <header class="hero">
+        <div class="container" style="padding: 0;">
+            <p class="hero-meta">Portfolio 2026</p>
+            <h1 class="hero-title">Hello, I'm CARA</h1>
+            <p class="hero-subtitle">陳芊妡 | 追求感性美學與理性邏輯的跨界設計師</p>
+            <div class="hero-tagline">「用美填滿生命的每一刻！」</div>
+            <p class="hero-meta" style="margin-top: 20px; color: #ffffff; letter-spacing: 1px;">Visual Designer / UI UX Architect &bull; 13 Years Experience</p>
+        </div>
+    </header>
+
+    <!-- 01 / ABOUT ME -->
+    <section id="about">
+        <div class="container">
+            <span class="section-num">01</span>
+            <h2 class="section-title">About Me</h2>
+            <div class="row">
+                <div class="col-12 about-text">
+                    <p>我是陳芊妡 (Cara)，一位擁有超過 13 年資資歷的視覺設計師。從美術班的感性薰陶到數位行銷的理性實踐，我始終致力於探索視覺語言如何精準地傳達訊息並引發共鳴。</p>
+                    <div class="about-highlight" style="margin-top: 25px;">
+                        <h3 style="color: var(--primary-dark); margin-bottom: 10px; font-size: 1.25rem;">從平面到 UI/UX 的轉化</h3>
+                        <p style="margin-bottom: 0;">在接觸 UI/UX 後，我深刻體會到「與人產生交流與回饋的設計」所蘊含的巨大價值。我正將多年的視覺底蘊帶入數位產品開發，確保每一份設計不僅美觀，更具備嚴謹的邏輯與良好的使用者體驗。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 02 / DESIGN PERSONA -->
+    <section id="persona">
+        <div class="container">
+            <span class="section-num">02</span>
+            <h2 class="section-title">Design Persona</h2>
+            <p style="margin-bottom: 30px; color: var(--text-muted);">設計人格分析：Empathy Map</p>
+            <div class="row">
+                <div class="col-6">
+                    <div class="persona-card">
+                        <h4>SAY</h4>
+                        <p class="persona-quote">「對設計追求完美、認真負責」</p>
+                        <p>強調資訊傳達的精確性，不容許視覺上的邏輯瑕疵。</p>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="persona-card">
+                        <h4>THINK</h4>
+                        <p class="persona-quote">「設計應依循邏輯了解需求」</p>
+                        <p>拒絕閉門造車，思考如何透過設計解決使用者的真實痛點。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-6">
+                    <div class="persona-card">
+                        <h4>DO</h4>
+                        <p class="persona-quote">「持續自主學習與實踐」</p>
+                        <p>從廣告投放到新工具應用，主動擴展設計的邊界與影響力。</p>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="persona-card">
+                        <h4>FEEL</h4>
+                        <p class="persona-quote">「保有對生活美學的好奇心」</p>
+                        <p>透過攝影與手工藝保有感性觸覺，讓數位作品更具溫度。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 03 / SKILLS & TOOLS -->
+    <section id="skills" class="skills-bg">
+        <div class="container">
+            <span class="section-num">03</span>
+            <h2 class="section-title">Skills & Tools</h2>
+            <div class="row">
+                <!-- Left Column: Software -->
+                <div class="col-6">
+                    <h3 style="color: var(--primary-dark); margin-bottom: 25px; font-size: 1.3rem;">Design Software</h3>
+                    
+                    <div class="skill-item">
+                        <div class="skill-name">Adobe Photoshop <span style="float:right; color: var(--primary);">95%</span></div>
+                        <div class="skill-bar-container"><div class="skill-bar" style="width: 95%;"></div></div>
+                    </div>
+                    
+                    <div class="skill-item">
+                        <div class="skill-name">Adobe Illustrator <span style="float:right; color: var(--primary);">90%</span></div>
+                        <div class="skill-bar-container"><div class="skill-bar" style="width: 90%;"></div></div>
+                    </div>
+                    
+                    <div class="skill-item">
+                        <div class="skill-name">Adobe InDesign / CorelDRAW <span style="float:right; color: var(--primary);">85%</span></div>
+                        <div class="skill-bar-container"><div class="skill-bar" style="width: 85%;"></div></div>
+                    </div>
+                    
+                    <div class="skill-item">
+                        <div class="skill-name">Figma / Adobe XD <span style="float:right; color: var(--primary);">80%</span></div>
+                        <div class="skill-bar-container"><div class="skill-bar" style="width: 80%;"></div></div>
+                    </div>
+                    
+                    <div class="skill-item">
+                        <div class="skill-name">Lightroom / Photography <span style="float:right; color: var(--primary);">85%</span></div>
+                        <div class="skill-bar-container"><div class="skill-bar" style="width: 85%;"></div></div>
+                    </div>
+                </div>
+                
+                <!-- Right Column: Expertise -->
+                <div class="col-6">
+                    <h3 style="color: var(--primary-dark); margin-bottom: 25px; font-size: 1.3rem;">Professional Expertise</h3>
+                    <ul class="expert-list">
+                        <li><strong>Visual & Graphic Design</strong> — 13+ Years Experience</li>
+                        <li><strong>UI / UX Architecture</strong> — Advanced Concept & Wireframing</li>
+                        <li><strong>Social Media Marketing</strong> — Expert Content Design</li>
+                        <li><strong>Core Strengths</strong> — CIS Identity, Web Design, App Interface, Short Video, Copywriting, Handicraft</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 04 / WORK EXPERIENCE -->
+    <section id="experience">
+        <div class="container">
+            <span class="section-num">04</span>
+            <h2 class="section-title">Work Experience</h2>
+            
+            <div class="timeline-item">
+                <div class="timeline-date">2022 - 2026</div>
+                <h3 class="timeline-title">行銷美編 (4 Years Experience)</h3>
+                <div class="timeline-company">網路行銷相關產業 | 數位視覺開發 & 行銷策略</div>
+                <ul class="timeline-body">
+                    <li><strong>數位視覺開發:</strong> 負責官網公告 Banner 設計、商品視覺規劃與文案發想，確保品牌訊息精準傳達。</li>
+                    <li><strong>社群內容經營:</strong> 規劃粉專貼文視覺、製作動態圖與短片，提升社群互動率與品牌黏著度。</li>
+                    <li><strong>影像美學處理:</strong> 執行商品拍攝與修圖美化，並協助錄製專屬行銷角色，豐富品牌數位資產。</li>
+                    <li><strong>平面行銷設計:</strong> 各類行銷品平面設計，從數位媒介延伸至實體文宣，維持視覺一致性。</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">2012 - 2021</div>
+                <h3 class="timeline-title">視覺設計師 (9 Years 9 Months)</h3>
+                <div class="timeline-company">網路公司 / 軟體及網路相關業</div>
+                <ul class="timeline-body">
+                    <li><strong>數位產品介面開發:</strong> 主導網站視覺介面與 APP UI 設計，確保跨平台視覺的一致性與美感。</li>
+                    <li><strong>廣告投放與行銷素材:</strong> 開發高效能廣告投放素材，並負責平面文宣、表單及專業簡報製作。</li>
+                    <li><strong>UX 協作與流程優化:</strong> 與工程師、行銷人員深度協作，共同討論並修改 UX 流程，提升產品易用性。</li>
+                    <li><strong>多媒體動態製作:</strong> 製作簡單短片與行銷用 GIF 動態圖編排。</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 05 / SELECTED WORKS -->
+    <section id="works" style="background-color: var(--bg-light);">
+        <div class="container">
+            <span class="section-num">05</span>
+            <h2 class="section-title">Selected Works</h2>
+            <div class="row">
+                <div class="col-4">
+                    <div class="portfolio-card">
+                        <div class="portfolio-img-placeholder"><span>REAL ESTATE & MEDICAL</span></div>
+                        <div class="portfolio-content">
+                            <span class="portfolio-tag">平面與行銷文宣</span>
+                            <h3 class="portfolio-title">房產與醫療專業文宣</h3>
+                            <p class="portfolio-desc">為台灣房屋成功團隊及醫療機構設計專業文宣，強調資訊精確傳達與品牌信任度。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="portfolio-card">
+                        <div class="portfolio-img-placeholder"><span>NON-PROFIT CAMPAIGN</span></div>
+                        <div class="portfolio-content">
+                            <span class="portfolio-tag">視覺轉譯 & 公益</span>
+                            <h3 class="portfolio-title">公益組織視覺轉譯</h3>
+                            <p class="portfolio-desc">與「聯合勸募」等公益團體合作，將人文關懷與社會議題轉化為具溫度的平面設計。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="portfolio-card">
+                        <div class="portfolio-img-placeholder"><span>BRAND IDENTITY</span></div>
+                        <div class="portfolio-content">
+                            <span class="portfolio-tag">CIS & LOGO DESIGN</span>
+                            <h3 class="portfolio-title">品牌識別與 LOGO 開發</h3>
+                            <p class="portfolio-desc">豐富的品牌視覺與 LOGO 編排經驗，從零構建品牌基石，確保跨媒介視覺一致性。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 06 / CONTACT INFORMATION -->
+    <section id="contact" class="contact-section">
+        <div class="container" style="padding: 0;">
+            <span class="section-num" style="color: var(--accent);">06</span>
+            <h2 class="contact-title">Contact Information</h2>
+            <p class="contact-info">Thanks for Watching.</p>
+            <div class="contact-details">
+                <p><strong>Phone:</strong> 0932-768-274</p>
+                <p><strong>Email:</strong> hsin770616@yahoo.com.tw</p>
+                <p><strong>Line ID:</strong> oxalis6</p>
+                <p><strong>Location:</strong> 桃園市大園區</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container" style="padding: 0;">
+            &copy; 2026 CARA CHEN VISUAL DESIGN PORTFOLIO. ALL RIGHTS RESERVED.
+        </div>
+    </footer>
+
+</body>
+</html>
